@@ -2,7 +2,7 @@
 
 [打开离线三维模型](Frost.html)　｜　[可编辑总装](Frost.blend)　｜　[分件图](Assembly.png)　｜　[剑尾对照](Pommels.png)
 
-双击 **Frost.html** 即可离线查看和调整，无需安装 Blender。模型、界面和九张渲染图都在文件内。若要保留网页中「上一版」的跳转功能，请一并保留 `v3` 文件夹。
+双击 **Frost.html** 即可离线查看和调整，无需安装 Blender。模型、界面和九张渲染图都在文件内。
 
 只看造型时，建议打开「精雕」和「白模」，双击花冠、口腔、裙摆或冰棱查看细节。查看整套拆分效果可直接打开[五件分解图](Assembly.png)。
 
@@ -58,4 +58,4 @@ GLB 保留可见部件的控制层级和转轴，同一部件内相同材质的�
 python craft/apply_layout.py Frost-layout.json Frost-adjusted.blend
 ```
 
-[源文件与重建说明](craft/README.md)　｜　[第三版备份](v3/README.md)
+[源文件与重建说明](craft/README.md)
