@@ -1,0 +1,23 @@
+export const icons={
+ box:'<path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5M12 12v10M7.5 4.5l9 5"/>',
+ photos:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m4 17 4-4 3 3 5-6 5 6"/>',
+ undo:'<path d="M9 4 3 10l6 6M3 10h11c4 0 7 2 7 6v3"/>',
+ redo:'<path d="m15 4 6 6-6 6m6-6H10c-4 0-7 2-7 6v3"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+ open:'<path d="M3 8V5h7l3 3h7v2M3 8v11h16l3-8H6l-3 8"/>',
+ stack:'<path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5"/>',
+ focus:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3.5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+ left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',
+ figure:'<path d="M4 21c0-4 3-7 8-7s8 3 8 7"/><circle cx="12" cy="7" r="4.5"/>',
+ blade:'<path d="m4 20 5-5m-4-4 8 8M8 14 18 3l3-1-1 5-10 9M3 19l2 2"/>',
+ shield:'<path d="m12 2 8 3v6c0 6-5 9-8 11-4-2-8-5-8-11V5Zm0 4v12"/>',
+ fx:'<path d="M12 2v20M3.3 7l17.4 10m-17.4 0L20.7 7M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4M3 14l4 1-1 4m15-9-4-1 1-4m3 9-4 1 1 4"/>',
+ base:'<ellipse cx="12" cy="9" rx="9" ry="4"/><path d="M3 9v6c0 5 18 5 18 0V9M9 13v6m7-6v5"/>',
+ eye:'<path d="M2 12s3.4-6.4 10-6.4S22 12 22 12s-3.4 6.4-10 6.4S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+ off:'<path d="m3 3 18 18M5.5 7.5 2 12s3.4 6.4 10 6.4q2 0 3.5-.6M9.5 5.9q1-.3 2.5-.3c6.6 0 10 6.4 10 6.4l-2.5 3.4M9 10a3 3 0 0 0 4.8 4.4"/>',
+ solo:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path d="m12 8 4 4-4 4-4-4Z"/>',
+ facet:'<path d="M10 2v5h4V2m-4 5-5 7 7 8 7-8-5-7m-9 7h14M12 7v15"/>',
+ cap:'<path d="M10 2v6h4V2m-4 6-3 8m7-8 3 8M7 16h10c4 0 4 5 0 5H7c-4 0-4-5 0-5Z"/>',
+ reset:'<path d="M3 5v6h6m-6 0a9 9 0 1 1 2 7"/>'
+};

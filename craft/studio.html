@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efeee9">
+<title>霜誓 · Frost 04　手办分件室</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#243039;background:#efeee9;--muted:#68737a;--ink:#25333c;--blue:#335e83;--line:#dfe2e3;--page:#fbfbf8;--soft:#e8f0f6;--border:#c9d5e1;--bar:65px}
+body{margin:0;min-height:100vh;font-size:13px}
+button,input,select{font:inherit;color:inherit;accent-color:var(--blue)}
+button{border:0;cursor:pointer;padding:0;background:none;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .14s,color .14s}
+button:disabled{opacity:.35;cursor:default}
+button:enabled:hover{background:#e7edf2;color:#143c62}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #517e9f;outline-offset:2px}
+svg{fill:none;stroke:currentColor;stroke-width:1.58;stroke-linecap:round;stroke-linejoin:round;width:17px;height:17px;flex:none}
+[hidden]{display:none!important}h1,h2,p{margin:0}small{font-size:11px}
+#app{display:grid;grid-template-rows:var(--bar) minmax(0,1fr);height:100vh;height:100dvh}
+header{display:flex;justify-content:space-between;align-items:center;background:var(--page);border-bottom:1px solid var(--line);position:relative;z-index:3;padding:0 22px;gap:12px}
+.brand,.row,.actions,.topnav,.navgroup{display:flex;align-items:center;gap:9px}
+.brand svg{width:32px;height:37px;stroke:#456988;stroke-width:1.25}
+.brand b{font-size:21px;letter-spacing:.1em;font-family:"Songti SC",STSong,serif;white-space:nowrap}
+.brand em{padding-left:4px;font:500 11px/1 ui-monospace,monospace;letter-spacing:.19em;color:#65737e}
+.actions button{padding:8px 10px}.actions{gap:4px}
+button.solid,.actions .solid{color:white;background:var(--ink);padding:9px 14px;box-shadow:0 1px 2px #1720200b}
+button.solid:hover,.actions .solid:hover{background:#355a76;color:white}
+.topnav{padding:3px;background:#eaebe8;border-radius:9px;gap:2px;width:fit-content}
+.topnav button{padding:7px 16px;min-width:90px;color:var(--muted);font-weight:500}
+.topnav button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px #182d4518}
+.exporter{position:relative}
+#exportMenu{position:absolute;right:0;top:44px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 44px #21384d1a;border-radius:12px;padding:6px;width:242px}
+#exportMenu button{justify-content:flex-start;white-space:normal;text-align:left;width:100%;padding:11px}
+#exportMenu small{display:block;margin-top:4px;color:var(--muted);line-height:1.5}
+main{display:grid;grid-template-columns:minmax(0,1fr) 296px;min-height:0}
+#stage{position:relative;overflow:hidden;min-height:0;background:radial-gradient(ellipse at 42% 39%,#faf9f6 0,#eeede9 54%,#d9dbda 100%)}
+#view,#gallery,#loading{position:absolute;inset:0;display:grid;place-items:center}
+#view canvas{position:absolute;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+#view canvas:active{cursor:grabbing}
+#loading{text-align:center;z-index:1;pointer-events:none;background:#efeee9 center / contain no-repeat}
+#loading>div{position:absolute;bottom:25px;background:#fffefdde;border-radius:10px;padding:12px 22px 9px;box-shadow:0 2px 14px #44566713}
+#loading .progress{background:#6b839833;width:128px;height:2px;overflow:hidden;margin:9px auto 0}
+.progress:after{content:"";display:block;background:#456b8e;width:58%;height:100%;animation:load 1.5s linear infinite}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(190%)}}
+#gallery{background:#e3e3df;place-items:stretch}
+#gallery img{width:100%;height:100%;position:absolute;object-fit:contain;display:block;user-select:none}
+#gallery button{position:absolute;top:48%;background:#ffffffde;border:1px solid #ffffff55;border-radius:50%;width:38px;height:38px;box-shadow:0 2px 8px #22334517}
+#prev{left:18px}#next{right:18px}
+.stageTools{position:absolute;top:15px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.stageTools>*{pointer-events:auto}
+.navgroup{background:#ffffffde;border:1px solid #3c536416;border-radius:10px;box-shadow:0 2px 10px #34404809;padding:3px;gap:2px;backdrop-filter:blur(16px)}
+.navgroup button{padding:7px 13px;font-size:12px;color:#4c565d}
+.navgroup button.on,.segments button.on{color:var(--blue);background:#e5eff7;font-weight:570}
+.navgroup .icon{padding:7px}
+#views{position:absolute;bottom:21px;left:50%;transform:translateX(-50%)}
+#tools{position:absolute;bottom:21px;right:18px}
+#readout{position:absolute;bottom:25px;left:20px;pointer-events:none;color:#637176;font:11px/1.6 ui-monospace,SFMono-Regular,monospace}
+#inlineStatus{display:flex;align-items:center;gap:6px;position:absolute;left:20px;top:62px;max-width:calc(100% - 40px);font-size:12px;color:var(--blue);background:#ffffffdf;padding:6px 10px;border-radius:6px}
+#toast{position:absolute;background:#23343eea;color:white;left:50%;bottom:80px;transform:translateX(-50%);z-index:2;border-radius:8px;padding:11px 18px;line-height:1.44;max-width:90%;width:max-content;pointer-events:none;box-shadow:0 6px 24px #23343e1a}
+aside{background:var(--page);border-left:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0}
+section{padding:14px 17px;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+.row.between{justify-content:space-between}
+h1,h2{font-size:14px;line-height:1.35;font-weight:630;letter-spacing:.01em}
+.help{font-size:11.5px;line-height:1.7;color:#717a80;margin-top:10px}
+.link{color:var(--blue);font-size:12px;padding:4px 6px}
+#parts{margin:9px -4px 0;display:flex;flex-direction:column;gap:2px}
+.part{display:flex;gap:2px;align-items:center;min-height:36px;padding:2px 4px;border:1px solid transparent;border-radius:8px}
+.part.selected{background:var(--soft);border-color:#d7e6f3;color:#234e76}
+.part.dim .label{opacity:.45}
+.part .label{flex:1;justify-content:flex-start;gap:10px;padding:5px 7px;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.part .label svg{color:#60768a}.part.selected .label svg{color:#375f86}
+.part button.eye,.part button.solo{width:28px;height:27px;color:#687880}
+.part .solo svg{width:15px;height:15px}.part .solo.on{color:#fff;background:var(--blue)}
+.part button.eye[aria-pressed=false]{color:#969b9e}.part button:enabled:hover{background:#dde6ed}
+.subpart{padding-left:18px}.subpart .label{font-size:12px}.subpart .label:before{content:"";width:9px;height:10px;border-left:1px solid #b4bec5;border-bottom:1px solid #b4bec5;transform:translateY(-2px)}
+#spread{width:100%;margin:9px 0 0;display:block;height:16px}
+.rangeValue{font:11px ui-monospace,monospace;color:#65768a}
+.segments{display:flex;gap:4px;margin-top:10px;padding:3px;background:#eeefec;border-radius:8px}
+.segments button{flex:1;padding:7px}
+.segments button.on{background:white;box-shadow:0 1px 4px #22394b12}
+.segments svg{width:17px;height:20px}
+#edits .row h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.params{display:flex;align-items:center;width:100%;gap:4px;margin-top:9px}
+.params label{flex:1;min-width:0;display:flex;align-items:center;gap:3px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:7px 5px;color:#859199;font:11px ui-monospace,monospace}
+.params label:focus-within{border-color:#6f8eaa;background:#f7fbff}
+.params input{border:0;background:none;width:100%;min-width:0;outline:none;color:#283745;font:12px ui-monospace,monospace;text-align:right;appearance:textfield;-moz-appearance:textfield;padding:0}
+.params input::-webkit-inner-spin-button,.params input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.paramTitle{display:block;font-size:11px;margin-top:11px;color:#737e86}
+#scaleControl{flex:1;min-width:50px}
+.params label.scale{flex:none;width:66px}
+#galleryList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin-top:16px}
+#galleryList button{display:block;text-align:left;white-space:normal;padding:3px;border:1.5px solid transparent;font-size:12px}
+#galleryList span{display:block;padding:7px 3px 3px;color:#525d63}
+#galleryList button.on{border-color:var(--blue);background:var(--soft)}
+#galleryList button.on span{color:var(--blue)}
+#galleryList img{width:100%;height:100px;object-fit:contain;display:block;border-radius:5px;background:#e9e9e6}
+#compare{text-decoration:none;color:#335e83;display:inline-block;margin-top:14px}
+#resetAll{margin-top:12px;width:100%;border:1px solid #d7dfe5;padding:9px;color:#50626e}
+@media(min-width:1480px){main{grid-template-columns:minmax(0,1fr) 328px}section{padding:18px 22px}}
+@media(max-width:1020px){#readout{display:none}main{grid-template-columns:minmax(0,1fr) 273px}#tools{right:12px;bottom:77px;flex-direction:column}.brand em{display:none}}
+@media(max-width:760px){
+ :root{--bar:52px}header{padding:0 10px;gap:5px}.brand{gap:5px}.brand b{font-size:18px}.brand svg{width:22px;height:27px}
+ .topnav button{padding:6px 9px;min-width:unset;font-size:12px}.topnav{gap:0}.actions button{padding:7px}
+ .actions .solid{padding:7px 9px}.hideSmall,.topnav svg,#readout{display:none}
+ main{display:flex;flex-direction:column}#stage{flex:1 1 65%;min-height:0}
+ aside{border-left:0;border-top:1px solid #d5d9dc;flex:0 0 34%;min-height:130px}
+ section{padding:13px 15px}.stageTools{top:10px;left:10px;right:10px}
+ .navgroup button{padding:6px 10px}#tools{right:9px;bottom:55px}
+ #views{bottom:11px}.part .label{padding:6px}
+ #galleryList{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:10px}
+ #galleryList img{height:68px}#galleryList button{font-size:11px}
+ #galleryList span{padding:5px 0 2px;text-align:center}#inlineStatus{top:49px;left:9px}
+ #prev{left:8px}#next{right:8px}#gallery button{width:31px;height:31px}
+ #undo,#redo{display:none}
+}
+@media(max-height:580px) and (min-width:610px){:root{--bar:46px}main{display:grid;grid-template-columns:1fr 254px}aside{min-height:0}#galleryList{grid-template-columns:repeat(2,minmax(0,1fr))}.navgroup button{padding:6px 8px}#tools{bottom:58px}}
+</style></head>
+<body><div id="app">
+<header>
+ <div class="brand"><svg viewBox="0 0 36 40"><path d="M18 1L33 10V30L18 39 3 30V10Z M18 4V36M5 12L31 28M5 28L31 12M13 7L18 12 23 7M13 33L18 28 23 33M5 18L11 16 10 10M31 18L25 16 26 10M5 22L11 24 10 30M31 22L25 24 26 30"/></svg><b>霜誓</b><em>FROST / 04</em></div>
+ <div class="topnav"><button id="modelTab" class="on"><i data-symbol="box"></i>三维模型</button><button id="galleryTab"><i data-symbol="photos"></i>高清渲染</button></div>
+ <div class="actions"><button id="undo" title="撤销 ⌘Z"><i data-symbol="undo"></i></button><button id="redo" title="重做 ⇧⌘Z"><i data-symbol="redo"></i></button><button id="import" title="载入布局 JSON"><i data-symbol="open"></i><span class="hideSmall">载入</span></button>
+ <input id="file" type="file" accept=".json,application/json" hidden>
+ <div class="exporter"><button id="export" class="solid" aria-expanded="false"><i data-symbol="download"></i>导出</button>
+ <div id="exportMenu" hidden>
+ <button id="saveGLB" disabled><span>导出可见模型 · GLB<small>保留当前网格精度、摆放和剑尾。要导出完整细节，请先切至精雕。</small></span></button>
+ <button id="saveJSON" disabled><span>保存布局 · JSON<small>可在此页重新载入，也可应用到高精度 Blender 工程。</small></span></button>
+ <button id="savePNG"><span>保存画面 · PNG<small>下载当前三维视角，或所选的渲染图。</small></span></button>
+ </div></div></div>
+</header>
+<main>
+ <div id="stage">
+  <div id="view"></div>
+  <div id="gallery" hidden><img id="plate" alt=""><button id="prev" aria-label="上一张"><i data-symbol="left"></i></button><button id="next" aria-label="下一张"><i data-symbol="right"></i></button></div>
+  <div id="stageUI" inert>
+   <div class="stageTools"><div id="surface" class="navgroup"><button data-mode="color" class="on">材质</button><button data-mode="matte">白模</button><button data-mode="wire">线框</button></div>
+    <div class="navgroup"><button id="explode"><i data-symbol="stack"></i><span>拆开</span></button><button id="fit" title="居中并适配画面（F）" class="icon"><i data-symbol="focus"></i></button></div>
+   </div>
+   <div id="inlineStatus" hidden></div><div id="readout"></div>
+   <div id="views" class="navgroup"><button data-view="Hero" class="on">主视</button><button data-view="Front">正面</button><button data-view="Top">俯视</button><button data-view="Side">侧面</button><button data-view="Back">背面</button></div>
+   <div id="tools" class="navgroup"><button id="smaller" class="icon" title="缩小"><i data-symbol="minus"></i></button><button id="larger" class="icon" title="放大"><i data-symbol="plus"></i></button></div>
+  </div>
+  <div id="loading"><div><p id="msg">正在载入分件</p><div class="progress"></div></div></div>
+  <div id="toast" role="status" hidden></div>
+ </div>
+ <aside id="panel">
+ <div id="modelPanel" inert>
+  <section><div class="row between"><h1>模型分件</h1><button id="showAll" class="link">显示全部</button></div><div id="parts"></div>
+   <div class="row between" style="margin-top:12px"><button id="toggleMore" class="link">展开人物细件</button><span class="rangeValue" id="spreadValue"></span></div>
+   <input id="spread" type="range" min="0" max="100" value="0" aria-label="分解距离">
+  </section>
+  <section id="qualityBar"><div class="row between"><h2>网格精度</h2><div class="segments" id="quality" style="margin:0;min-width:146px"><button data-res="asset" class="on" title="约 75 万三角面，适合快速调整">流畅</button><button data-res="master" title="从 Blender 总装读取的细分网格">精雕</button></div></div></section>
+  <section><div class="row between"><h2>剑尾款式</h2><button id="tailCamera" class="link">近看剑尾</button></div><div class="segments" id="variants"><button data-tip="diamond" class="on"><i data-symbol="facet"></i>棱锥</button><button data-tip="round"><i data-symbol="cap"></i>圆帽</button></div></section>
+  <section id="edits">
+   <div class="row between"><h2 id="editTitle">人物</h2><button id="resetPart" class="link">复位此件</button></div>
+   <div class="paramTitle">位移 · 场景单位</div><div class="params" id="move"></div>
+   <div class="paramTitle">旋转 · 度</div><div class="params" id="rotate"></div>
+   <div class="paramTitle">等比缩放</div><div class="params"><input id="scaleControl" type="range" min="5" max="300" step="1" aria-label="等比缩放"><label class="scale"><input id="scale" type="number" min="1" max="1000" step="1" aria-label="缩放百分比">%</label></div>
+   <button id="resetAll"><i data-symbol="reset"></i>恢复完整装配</button>
+   <p class="help" id="tipText">拖动旋转，滚轮缩放，右键拖动平移。双击部件名可单独查看。大剑贯穿头部是原设。</p>
+  </section>
+ </div>
+ <div id="galleryPanel" hidden><section><h2 id="photoTitle">主视图</h2><p id="photoNote" class="help"></p><div id="galleryList"></div><p class="help">这些是固定机位的 Cycles 渲染图。调整部件请切回三维模型。</p><a id="compare" href="./v3/Frost.html">查看上一版转台 ↗</a></section></div>
+ </aside>
+</main></div>
+<script id="pics" type="application/json">@@GALLERY@@</script>
+<script type="application/octet-stream" id="asset">@@MODEL@@</script>
+<script type="application/octet-stream" id="master">@@HIGH@@</script>
+<script>@@APP@@</script>
+</body></html>
